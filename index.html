@@ -1,0 +1,357 @@
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planeta Verde - Tu Experto Botánico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f9fafb;
+        }
+
+        .custom-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-active {
+            color: #059669;
+        }
+
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #10b981;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="pb-24 md:pb-6">
+
+    <!-- Header -->
+    <header class="bg-emerald-700 text-white p-6 shadow-lg rounded-b-[2rem] mb-6">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 p-2 rounded-xl">
+                    <i class="fas fa-leaf text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold">Planeta Verde</h1>
+                    <p class="text-emerald-100 text-xs">Cuidado botánico inteligente</p>
+                </div>
+            </div>
+            <button class="hidden md:block bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full transition text-sm">
+                Mi Jardín
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4" id="main-content">
+        <!-- Error Alert -->
+        <div id="error-alert" class="hidden bg-red-50 border border-red-200 text-red-700 p-4 rounded-2xl mb-6 flex items-center gap-3 fade-in">
+            <i class="fas fa-exclamation-circle"></i>
+            <p id="error-message" class="text-sm"></p>
+        </div>
+
+        <!-- Home View -->
+        <section id="view-home" class="space-y-6 fade-in">
+            <div class="bg-gradient-to-br from-emerald-50 to-teal-50 p-6 rounded-[2rem] border border-emerald-100 shadow-sm text-center md:text-left">
+                <h2 class="text-xl font-bold text-emerald-900 mb-2">¿Qué necesita tu planta hoy?</h2>
+                <p class="text-emerald-700 mb-6">Usa nuestra IA para identificar problemas o haz una consulta directa.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <label class="flex flex-col items-center justify-center p-8 bg-white border-2 border-dashed border-emerald-200 rounded-2xl hover:border-emerald-400 hover:bg-emerald-50 cursor-pointer transition-all group">
+                        <i class="fas fa-camera text-4xl text-emerald-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                        <span class="font-semibold text-emerald-800">Identificar Planta</span>
+                        <span class="text-xs text-emerald-500 mt-1 italic">Sube una foto clara</span>
+                        <input type="file" id="image-upload" class="hidden" accept="image/*">
+                    </label>
+
+                    <button onclick="switchView('ask')" class="flex flex-col items-center justify-center p-8 bg-emerald-600 text-white rounded-2xl hover:bg-emerald-700 transition-all shadow-md hover:shadow-lg">
+                        <i class="fas fa-comment-dots text-4xl mb-3"></i>
+                        <span class="font-semibold">Consulta Directa</span>
+                        <span class="text-xs text-emerald-100 mt-1 italic">Pregunta sobre cuidados</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 text-center hover:shadow-md transition cursor-pointer">
+                    <div class="bg-blue-100 text-blue-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <span class="text-sm font-medium text-gray-700">Riego</span>
+                </div>
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 text-center hover:shadow-md transition cursor-pointer">
+                    <div class="bg-green-100 text-green-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <span class="text-sm font-medium text-gray-700">Reproducción</span>
+                </div>
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 text-center hover:shadow-md transition cursor-pointer">
+                    <div class="bg-orange-100 text-orange-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <span class="text-sm font-medium text-gray-700">Luz Solar</span>
+                </div>
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 text-center hover:shadow-md transition cursor-pointer">
+                    <div class="bg-red-100 text-red-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <span class="text-sm font-medium text-gray-700">Plagas</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detect View -->
+        <section id="view-detect" class="hidden space-y-6 fade-in">
+            <div class="flex items-center gap-4">
+                <button onclick="switchView('home')" class="p-2 hover:bg-gray-100 rounded-full transition text-gray-500">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2 class="text-xl font-bold text-gray-800">Análisis con IA</h2>
+            </div>
+
+            <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden">
+                <div class="relative aspect-video bg-gray-100">
+                    <img id="preview-img" class="w-full h-full object-cover" src="" alt="Vista previa">
+                    <div id="btn-analyze-container" class="absolute inset-0 flex items-center justify-center bg-black/20">
+                        <button onclick="analyzePlant()" class="bg-emerald-600 text-white px-8 py-3 rounded-full font-bold shadow-xl hover:bg-emerald-700 transition transform hover:scale-105">
+                            Iniciar Análisis
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-6">
+                    <div id="analysis-loading" class="hidden flex flex-col items-center py-12">
+                        <div class="loader mb-4"></div>
+                        <p class="text-emerald-700 font-medium">Examinando tu planta...</p>
+                    </div>
+                    <div id="analysis-result" class="hidden text-gray-700 leading-relaxed space-y-4">
+                        <!-- Result injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ask View -->
+        <section id="view-ask" class="hidden space-y-4 fade-in">
+            <div class="flex items-center gap-4">
+                <button onclick="switchView('home')" class="p-2 hover:bg-gray-100 rounded-full transition text-gray-500">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2 class="text-xl font-bold text-gray-800">Chat Botánico</h2>
+            </div>
+
+            <div id="chat-box" class="h-[60vh] bg-white rounded-[2rem] shadow-sm border border-gray-100 p-6 overflow-y-auto space-y-4">
+                <div class="flex flex-col items-center justify-center text-center text-gray-400 h-full opacity-50">
+                    <i class="fas fa-comments text-5xl mb-4"></i>
+                    <p class="font-medium">¿En qué puedo ayudarte?</p>
+                </div>
+            </div>
+
+            <div class="relative flex items-center gap-2">
+                <input type="text" id="chat-input" placeholder="Escribe tu pregunta aquí..." 
+                    class="flex-1 bg-white border border-gray-200 rounded-2xl py-4 px-6 shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <button onclick="sendChatMessage()" class="bg-emerald-600 text-white w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg hover:bg-emerald-700 transition">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Nav Inferior -->
+    <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-gray-100 flex justify-around items-center p-3 md:hidden z-50">
+        <button onclick="switchView('home')" class="nav-btn p-2 flex flex-col items-center text-emerald-600" data-view="home">
+            <i class="fas fa-home"></i>
+            <span class="text-[10px] font-bold uppercase mt-1">Inicio</span>
+        </button>
+        <div class="relative -top-6">
+            <label class="bg-emerald-600 text-white w-14 h-14 rounded-full shadow-xl flex items-center justify-center border-4 border-gray-50 active:scale-95 transition-transform cursor-pointer">
+                <i class="fas fa-camera text-xl"></i>
+                <input type="file" id="nav-image-upload" class="hidden" accept="image/*">
+            </label>
+        </div>
+        <button onclick="switchView('ask')" class="nav-btn p-2 flex flex-col items-center text-gray-400" data-view="ask">
+            <i class="fas fa-comment-dots"></i>
+            <span class="text-[10px] font-bold uppercase mt-1">Chat</span>
+        </button>
+    </nav>
+
+    <script>
+        const apiKey = ""; // API Key automática
+        let currentBase64 = null;
+
+        // --- Navegación ---
+        function switchView(viewId) {
+            document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`view-${viewId}`).classList.remove('hidden');
+            
+            // Actualizar botones nav
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.view === viewId) {
+                    btn.classList.add('text-emerald-600');
+                    btn.classList.remove('text-gray-400');
+                } else {
+                    btn.classList.add('text-gray-400');
+                    btn.classList.remove('text-emerald-600');
+                }
+            });
+            window.scrollTo(0, 0);
+        }
+
+        // --- Manejo de Imágenes ---
+        function handleFile(file) {
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                currentBase64 = e.target.result.split(',')[1];
+                document.getElementById('preview-img').src = e.target.result;
+                document.getElementById('analysis-result').classList.add('hidden');
+                document.getElementById('btn-analyze-container').classList.remove('hidden');
+                switchView('detect');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        document.getElementById('image-upload').addEventListener('change', (e) => handleFile(e.target.files[0]));
+        document.getElementById('nav-image-upload').addEventListener('change', (e) => handleFile(e.target.files[0]));
+
+        // --- Llamada a Gemini ---
+        async function callGemini(prompt, imageData = null) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{
+                    parts: [
+                        { text: prompt },
+                        ...(imageData ? [{ inlineData: { mimeType: "image/png", data: imageData } }] : [])
+                    ]
+                }],
+                systemInstruction: {
+                    parts: [{ text: "Eres un experto botánico. Responde en español de forma amable, profesional y estructurada. Identifica plantas, enfermedades y da consejos de bienestar." }]
+                }
+            };
+
+            let attempts = 0;
+            while (attempts < 5) {
+                try {
+                    const resp = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!resp.ok) throw new Error("API fail");
+                    const data = await resp.json();
+                    return data.candidates[0].content.parts[0].text;
+                } catch (e) {
+                    attempts++;
+                    await new Promise(r => setTimeout(r, Math.pow(2, attempts) * 1000));
+                }
+            }
+            throw new Error("Límite de reintentos alcanzado.");
+        }
+
+        // --- Acciones ---
+        async function analyzePlant() {
+            if (!currentBase64) return;
+            
+            const loading = document.getElementById('analysis-loading');
+            const resultDiv = document.getElementById('analysis-result');
+            const btnContainer = document.getElementById('btn-analyze-container');
+            const alert = document.getElementById('error-alert');
+
+            loading.classList.remove('hidden');
+            resultDiv.classList.add('hidden');
+            btnContainer.classList.add('hidden');
+            alert.classList.add('hidden');
+
+            try {
+                const prompt = "Analiza esta imagen de planta. Di su nombre común y científico. Si ves problemas (manchas, plagas, sequedad), explícalos. Da 3 consejos clave de cuidado.";
+                const text = await callGemini(prompt, currentBase64);
+                
+                resultDiv.innerHTML = `<div class="bg-emerald-50 p-4 rounded-xl border border-emerald-100 mb-4 font-bold text-emerald-800">Resultado del Diagnóstico</div>
+                                      <div class="prose prose-sm">${text.replace(/\n/g, '<br>')}</div>`;
+                resultDiv.classList.remove('hidden');
+            } catch (e) {
+                document.getElementById('error-message').innerText = "Error al analizar la imagen. Intenta de nuevo.";
+                alert.classList.remove('hidden');
+                btnContainer.classList.remove('hidden');
+            } finally {
+                loading.classList.add('hidden');
+            }
+        }
+
+        async function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const chatBox = document.getElementById('chat-box');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            input.value = "";
+            
+            // Agregar mensaje usuario
+            const userHtml = `<div class="flex justify-end fade-in">
+                <div class="bg-emerald-600 text-white p-4 rounded-2xl rounded-tr-none max-w-[85%] shadow-sm">
+                    ${msg}
+                </div>
+            </div>`;
+            
+            if (chatBox.querySelector('i')) chatBox.innerHTML = ""; // Limpiar placeholder
+            chatBox.innerHTML += userHtml;
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // Loader
+            const loaderId = "loader-" + Date.now();
+            chatBox.innerHTML += `<div id="${loaderId}" class="flex gap-2 text-emerald-600 animate-pulse items-center">
+                <div class="w-2 h-2 bg-emerald-600 rounded-full"></div>
+                <div class="w-2 h-2 bg-emerald-600 rounded-full"></div>
+                <span class="text-xs ml-2">Consultando al experto...</span>
+            </div>`;
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            try {
+                const response = await callGemini(msg);
+                document.getElementById(loaderId).remove();
+                chatBox.innerHTML += `<div class="flex justify-start fade-in">
+                    <div class="bg-gray-100 text-gray-800 p-4 rounded-2xl rounded-tl-none max-w-[85%] border border-gray-200">
+                        <div class="text-xs font-bold text-emerald-700 mb-1 flex items-center gap-1">
+                            <i class="fas fa-leaf"></i> Expert Botánico
+                        </div>
+                        <div class="text-sm leading-relaxed">${response.replace(/\n/g, '<br>')}</div>
+                    </div>
+                </div>`;
+            } catch (e) {
+                document.getElementById(loaderId).remove();
+                chatBox.innerHTML += `<div class="text-center text-red-500 text-xs italic py-2">No pude responder. Revisa tu conexión.</div>`;
+            }
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // Enter en input
+        document.getElementById('chat-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendChatMessage();
+        });
+    </script>
+</body>
+</html>
